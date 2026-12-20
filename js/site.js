@@ -294,8 +294,8 @@
   if (!form1) return;
 
   // Steps 2 and 3 live here so every page asks exactly the same questions.
-  var INDUSTRIES = ["Commercial cleaning", "HVAC", "Roofing", "Landscaping", "Painting", "Paving and striping", "Electrical",
-    "Plumbing", "Fire protection", "Security", "Facilities maintenance", "Pest control", "Something else"];
+  var INDUSTRIES = ["Security and access control", "Office furniture", "AV and conference rooms", "Office moving and relocation",
+    "Corporate events", "Fire protection", "Commercial signage", "Structured cabling", "Something else"];
   function chips(name, type, values) {
     return '<div class="chips">' + values.map(function (v) {
       return '<label class="chip"><input type="' + type + '" name="' + name + '" value="' + esc(v) + '"><span>' + esc(v) + "</span></label>";
@@ -318,14 +318,14 @@
           '<select id="q-industry" name="industry" required><option value="">Choose one</option>' +
           INDUSTRIES.map(function (v) { return "<option>" + esc(v) + "</option>"; }).join("") + "</select>" +
           '<p class="err" id="q-industry-err">Please choose one.</p></div>' +
-        '<div class="fi"><label for="q-area">Where do you work? <span class="opt">(cities or region)</span></label>' +
-          '<input id="q-area" name="service_area" type="text" autocomplete="off" placeholder="e.g. Dallas–Fort Worth"></div>' +
+        '<div class="fi"><label for="q-area">Where do you sell? <span class="opt">(cities or region)</span></label>' +
+          '<input id="q-area" name="service_area" type="text" autocomplete="off" placeholder="e.g. Austin and San Antonio"></div>' +
         '<fieldset class="q" data-name="revenue" data-required><legend>Yearly revenue</legend>' +
           chips("revenue", "radio", ["Under $1M", "$1M–$3M", "$3M–$5M", "$5M–$10M", "$10M+"]) + "</fieldset>" +
-        '<fieldset class="q" data-name="contract_value" data-required><legend>What\'s a typical commercial contract worth per year?</legend>' +
-          chips("contract_value", "radio", ["Under $5K", "$5K–$25K", "$25K–$100K", "$100K+"]) + "</fieldset>" +
+        '<fieldset class="q" data-name="contract_value" data-required><legend>What\'s a typical project worth?</legend>' +
+          chips("contract_value", "radio", ["Under $15K", "$15K–$50K", "$50K–$150K", "$150K+"]) + "</fieldset>" +
         '<fieldset class="q" data-name="lead_sources"><legend>Where does new work come from today? <span class="opt">(pick any)</span></legend>' +
-          chips("lead_sources", "checkbox", ["Referrals", "Bids and RFPs", "Cold calls or email", "Ads or SEO", "Not consistent yet"]) + "</fieldset>" +
+          chips("lead_sources", "checkbox", ["Referrals", "Brokers and GCs", "RFPs", "Cold calls or email", "Ads or SEO", "Not consistent yet"]) + "</fieldset>" +
         '<fieldset class="q" data-name="timeline" data-required><legend>When would you want to start?</legend>' +
           chips("timeline", "radio", ["Right away", "In the next 30 days", "Just looking"]) + "</fieldset>" +
         '<p class="err" id="q-err" role="alert">Please answer the questions marked in red.</p>' +

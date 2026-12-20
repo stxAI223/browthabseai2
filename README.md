@@ -15,28 +15,27 @@ The homepage is the agency site and has **no offer on it** (no guarantee, no mee
 
 ## Design
 
-The look is trade paperwork: work orders on carbon copies, checkboxes, a red BOOKED stamp.
+The site is for **workplace providers**: security and access control, office furniture, AV and conference rooms, office movers, corporate events (fire protection, signage and structured cabling also fit). Not home services, trades or staffing. The look is office paperwork: opportunity slips on carbon copies, checkboxes, a red BOOKED stamp.
 
 - Fonts: Archivo (narrow and heavy for headlines) and IBM Plex Mono (only for "typed" field values), from Google Fonts.
 - Colours (top of `styles.css`): paper `#F4F3EE`, ledger green `#10332B`, canary `#F5E27F`, stamp red `#D4372A`.
 - Photos in `images/photos/` are from Unsplash (free for commercial use); `images/photos/CREDITS.txt` lists the sources.
-- The work orders on the homepage (No. 1047, the prospect record, the email, the calendar entry) are **examples** and say so on the page. They use roles and building types, not real companies.
+- The slips on the homepage (Opportunity No. 1047, the signal record, the email, the calendar entry) are **examples** and say so on the page. No real companies.
 Not deployed (see `.vercelignore`): this README and `funnel-setup/` (the Google Sheet script).
 
 ## Before it goes live
 
 1. **Calendly.** `js/site.js` → `CONFIG.calendly` still points at the SS Growth Automation event, so the booking step shows that name. Make a new Calendly event (e.g. "Growth Base AI – Strategy Call", 30 min) and paste its link there.
-2. **Email.** The footer, the thank-you page and the structured data use `salvador@ssgrowthautomation.com`. Swap it once you have a growthbaseai.com inbox (search for `ssgrowthautomation`).
-3. **Lead tracking.** Follow `funnel-setup/README.md` (about 3 minutes), then paste the web-app URL into `CONFIG.endpoint` in `js/site.js`. Until then, bookings still work but nothing reaches the sheet.
-4. **Guarantee terms.** `/book` says, in writing:
+2. **Lead tracking.** Follow `funnel-setup/README.md` (about 3 minutes), then paste the web-app URL into `CONFIG.endpoint` in `js/site.js`. Until then, bookings still work but nothing reaches the sheet.
+3. **Guarantee terms.** `/book` says, in writing:
    - a meeting counts only if it actually happens; no-shows don't count and aren't charged
    - the 90 days start on campaign launch day, after 2–3 weeks of setup and warm-up
    - existing customers, anyone quoted in the last 12 months, competitors, vendors and job seekers don't count
    - prices aren't shown; they're quoted on the call
 
    The homepage's "terms in plain English" section also promises no shared leads, separate sending domains, approval of every email, and a weekly report. Change the copy in `index.html` and `book.html` if any of that isn't how you run it.
-5. **Founder photo.** `images/founder.jpg` is a small event photo. A sharper headshot (at least 1000 px wide) will look much better on the About card.
-6. **Video (optional).** Paste a YouTube link or id into `data-youtube=""` in `book.html` (before booking) and/or `thank-you.html` (after booking). The video block stays hidden until you do.
+4. **Founder photo.** `images/founder.jpg` is a small event photo. A sharper headshot (at least 1000 px wide) will look much better on the About card.
+5. **Video (optional).** Paste a YouTube link or id into `data-youtube=""` in `book.html` (before booking) and/or `thank-you.html` (after booking). The video block stays hidden until you do.
 
 ## Deploy
 
@@ -55,12 +54,16 @@ It's live about a minute later. There's no build step; in Vercel the framework i
 
 `vercel.json` turns on clean URLs (`/book` instead of `/book.html`), adds basic security headers, caches images for a week, and redirects `/apply` and `/call` to `/book`.
 
+## Versions
+
+`v1` (git tag) is the first design, aimed at commercial service trades. To look at it: `git checkout v1`, then `git checkout main` to come back.
+
 ## Links for outreach
 
 Send people to `/book` with UTM tags so the sheet shows where each lead came from:
 
 ```
-https://www.growthbaseai.com/book?utm_source=email&utm_campaign=hvac-dallas
+https://www.growthbaseai.com/book?utm_source=email&utm_campaign=furniture-austin
 https://www.growthbaseai.com/book?utm_source=linkedin
 ```
 

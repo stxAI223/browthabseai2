@@ -177,6 +177,26 @@ section{position:relative}
 .mrow .k{display:none}
 .matrix-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:28px;font-size:19px}
 .matrix-foot .link{color:var(--canary);border-color:rgba(245,226,127,.5)}
+.niches{list-style:none;display:grid;gap:14px;margin-top:64px}
+.niche{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;background:var(--paper);color:var(--ink);padding:10px}
+.niche .ph{aspect-ratio:3/2;overflow:hidden;background:#ccc}
+.niche .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.03)}
+.niche .body{padding:14px 34px 16px}
+.niche .num{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--stamp)}
+.niche h3{font-size:38px;font-stretch:68%;font-weight:800;line-height:1;margin-top:8px}
+.niche p{margin-top:12px;font-size:18px;line-height:1.5;color:var(--ink-2);max-width:31em}
+.niche dl{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:10px 22px 10px 26px;border-left:1.5px dashed var(--rule-2)}
+.niche dd{font-family:var(--mono);font-size:15px;line-height:1.4;margin-top:3px}
+.niche-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.niche-foot p{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.5;color:rgba(244,243,238,.86);padding:18px 22px;border:1px solid rgba(244,243,238,.25)}
+.niche-foot b{color:var(--paper)}
+.niche-foot .cb{flex:none;margin-top:4px;border-color:var(--canary)}
+.niche-foot .no-fit .x{flex:none;width:18px;height:18px;margin-top:4px;border:1.5px solid #f08a80;position:relative}
+.niche-foot .no-fit .x::before,.niche-foot .no-fit .x::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.6px;background:#f08a80;transform:translate(-50%,-50%) rotate(45deg)}
+.niche-foot .no-fit .x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.stubs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stubs.three .stub:nth-child(3){background:var(--canary)}
+.stubs.three .stub{min-height:360px}
 
 /* ---------- how it works: tear-off stubs ---------- */
 .sched{background:var(--paper)}
@@ -541,6 +561,30 @@ dialog.modal::backdrop{background:rgba(10,32,27,.62)}
   .modal .wo-head{padding-left:16px;padding-right:16px}
   .m-steps i{width:18px}
   .cal-frame,.cal-frame .calendly-inline-widget,.cal-frame iframe{min-height:600px}
+}
+@media (max-width:1180px){
+  .niche{grid-template-columns:260px minmax(0,1fr)}
+  .niche dl{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:12px 40px;border-left:0;border-top:1.5px dashed var(--rule-2);margin-top:10px;padding:14px 4px 6px}
+}
+@media (max-width:1020px){
+  .stubs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stubs.three .stub:nth-child(3)::before,.stubs.three .stub:nth-child(3)::after{display:block}
+  .stubs.three .stub:nth-child(n+3){border-top:0}
+  .stubs.three .stub h3{font-size:32px}
+}
+@media (max-width:640px){
+  .niches{margin-top:44px;gap:12px}
+  .niche{grid-template-columns:minmax(0,1fr);padding:6px}
+  .niche .ph{aspect-ratio:2/1}
+  .niche .body{padding:16px 10px 6px}
+  .niche h3{font-size:32px}
+  .niche p{font-size:17px}
+  .niche dl{flex-direction:column;gap:10px;padding:14px 10px 10px}
+  .niche-foot{grid-template-columns:minmax(0,1fr);gap:10px}
+  .niche-foot p{font-size:16px;padding:14px 16px}
+  .stubs.three{grid-template-columns:minmax(0,1fr)}
+  .stubs.three .stub{min-height:0}
+  .stubs.three .stub h3{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
