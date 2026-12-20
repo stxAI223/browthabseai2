@@ -5,6 +5,7 @@ Plain static site (HTML, CSS, one script). No build step, no framework. Vercel s
 | Page | File | URL |
 |---|---|---|
 | Main website | `index.html` | `/` |
+| Industry pages (one per core niche, for Google) | `lead-generation-for-*.html` | `/lead-generation-for-security-companies`, `…-office-furniture-dealers`, `…-av-integrators`, `…-office-movers`, `…-corporate-event-companies` |
 | Outreach landing page (no menu, kept out of Google) | `book.html` | `/book` |
 | After someone books | `thank-you.html` | `/thank-you` |
 | Not found | `404.html` | any bad link |
@@ -23,11 +24,19 @@ The site is for **workplace providers**: security and access control, office fur
 - Colours (top of `styles.css`): paper `#F4F3EE`, ledger green `#10332B`, canary `#F5E27F`, stamp red `#D4372A`.
 - Photos in `images/photos/` are from Unsplash (free for commercial use); `images/photos/CREDITS.txt` lists the sources.
 - The slips on the homepage (Opportunity No. 1047, the signal record, the email, the calendar entry) are **examples** and say so on the page. No real companies.
-Not deployed (see `.vercelignore`): this README and `funnel-setup/` (the Google Sheet script).
+Not deployed (see `.vercelignore`): this README, `funnel-setup/` and `tools/`.
+
+## SEO
+
+- Only `/` and the five industry pages are meant for Google; they are the only pages in `sitemap.xml`. `/book`, `/thank-you`, `/growth` and `/growth/thank-you` are `noindex` on purpose (outreach and ads traffic).
+- The industry pages are generated: edit the copy in `tools/make_industry_pages.py`, then run `python3 -I tools/make_industry_pages.py .` It reuses the homepage's header, results, form and footer, so run it again after changing those in `index.html`.
+- Each indexable page has a unique title and description, a canonical URL, Open Graph and Twitter tags, and structured data (organization, services, breadcrumbs, FAQ).
+- `llms.txt` is a plain summary of the site for AI search tools. Keep its numbers in step with the pages.
+- When adding a page for Google: add it to `sitemap.xml`, `llms.txt` and the footer's Industries list.
 
 ## Before it goes live
 
-1. **Calendly.** `js/site.js` → `CONFIG.calendly` still points at the SS Growth Automation event, so the booking step shows that name. Make a new Calendly event (e.g. "Growth Base AI – Strategy Call", 30 min) and paste its link there.
+1. **Calendly.** Both funnels use the SS Growth Automation event on purpose (free Calendly plan), so the booking step shows that name.
 2. **Lead tracking.** Follow `funnel-setup/README.md` (about 3 minutes), then paste the web-app URL into `CONFIG.endpoint` in `js/site.js`. Until then, bookings still work but nothing reaches the sheet.
 3. **Guarantee terms.** `/book` says, in writing:
    - a meeting counts only if it actually happens; no-shows don't count and aren't charged

@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.growthbaseai.com/</loc><lastmod>2026-12-20</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://www.growthbaseai.com/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.growthbaseai.com/images/photos/moving-in-new-office.jpg</image:loc></image:image></url>
+  <url><loc>https://www.growthbaseai.com/lead-generation-for-security-companies</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.growthbaseai.com/images/photos/security-badge-reader.jpg</image:loc></image:image></url>
+  <url><loc>https://www.growthbaseai.com/lead-generation-for-office-furniture-dealers</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.growthbaseai.com/images/photos/furniture-workstations.jpg</image:loc></image:image></url>
+  <url><loc>https://www.growthbaseai.com/lead-generation-for-av-integrators</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.growthbaseai.com/images/photos/av-meeting-room.jpg</image:loc></image:image></url>
+  <url><loc>https://www.growthbaseai.com/lead-generation-for-office-movers</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.growthbaseai.com/images/photos/movers-boxes.jpg</image:loc></image:image></url>
+  <url><loc>https://www.growthbaseai.com/lead-generation-for-corporate-event-companies</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://www.growthbaseai.com/images/photos/events-team-offsite.jpg</image:loc></image:image></url>
 </urlset>

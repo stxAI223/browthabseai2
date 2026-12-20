@@ -320,7 +320,7 @@ section{position:relative}
 footer.site{background:var(--paper);padding:64px 0 40px}
 .foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px;border-top:2px solid var(--ink);padding-top:28px}
 .foot p{color:var(--ink-2);font-size:15px;margin-top:14px;max-width:24em}
-.foot h2{font-size:13px;font-weight:600;font-stretch:88%;color:var(--ink-2)}
+.foot h2,.foot .fh{font-size:13px;font-weight:600;font-stretch:88%;color:var(--ink-2);margin-top:0;max-width:none}
 .foot ul{list-style:none;margin-top:12px;display:grid;gap:8px;font-size:15px}
 .foot ul a{text-decoration:none;overflow-wrap:anywhere}
 .foot ul a:hover{text-decoration:underline}
@@ -590,3 +590,28 @@ dialog.modal::backdrop{background:rgba(10,32,27,.62)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* ---------- SEO additions: keyword line, breadcrumbs, industry links ---------- */
+.eyebrow,.crumbs{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--stamp);margin-bottom:22px;line-height:1.4}
+.crumbs{color:var(--ink-2)}
+.crumbs a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule-2)}
+.crumbs a:hover{border-color:currentColor}
+.crumbs .sep{margin:0 8px;color:var(--rule-2)}
+.niche .more{display:inline-block;margin-top:14px;font-size:16px}
+.ind-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.ind-links a{display:flex;flex-direction:column;gap:10px;padding:22px 22px 26px 0;text-decoration:none;border-bottom:1px solid var(--rule)}
+.ind-links a+a{padding-left:22px;border-left:1px dashed var(--rule-2)}
+.ind-links .t{font-size:26px;font-weight:800;font-stretch:70%;line-height:1.05}
+.ind-links .s{font-size:15px;color:var(--ink-2);line-height:1.45}
+.ind-links a:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:1020px){
+  .ind-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ind-links a:nth-child(odd){padding-left:0;border-left:0}
+}
+@media (max-width:640px){
+  .eyebrow,.crumbs{order:0;margin:0;padding:26px var(--pad) 0;font-size:13px}
+  .eyebrow+h1,.crumbs+h1,.crumbs+.eyebrow+h1{padding-top:12px!important}
+  .ind-links{grid-template-columns:minmax(0,1fr)}
+  .ind-links a,.ind-links a+a{padding:18px 0 20px;border-left:0}
+}
+.more-ind{background:var(--paper);color:var(--ink);border-top:1px solid var(--rule)}

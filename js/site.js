@@ -410,6 +410,9 @@
 
   /* ---------- step 2: qualifying questions ---------- */
   var RADIO_QS = ["revenue", "contract_value", "timeline"];
+  // Industry pages (e.g. /lead-generation-for-office-movers) set data-industry so the question starts answered.
+  var pageIndustry = document.body.getAttribute("data-industry");
+  if (pageIndustry && !(answers && answers.industry)) form2.elements.industry.value = pageIndustry;
   if (answers) {
     if (answers.website) form2.elements.website.value = answers.website;
     if (answers.industry) form2.elements.industry.value = answers.industry;
