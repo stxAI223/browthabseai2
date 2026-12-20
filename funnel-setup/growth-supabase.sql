@@ -16,7 +16,9 @@ create table if not exists public.leads (
   name                text,
   email               text,
   phone               text,
-  website             text,
+  business            text,   -- popup: "What's your business?"
+  automate_first      text,   -- popup: "What kind of projects do you want more of?" (optional; column name kept from the kit)
+  website             text,   -- older popup questions (kept for old rows)
   offer               text,
   revenue             text,
   deal_size           text,
@@ -47,6 +49,8 @@ create table if not exists public.leads (
   created_at          timestamptz not null default now(),
   updated_at          timestamptz not null default now()
 );
+alter table public.leads add column if not exists business text;
+alter table public.leads add column if not exists automate_first text;
 create index if not exists leads_email_idx on public.leads (lower(email));
 create index if not exists leads_status_idx on public.leads (status);
 
@@ -130,6 +134,8 @@ begin
     name                = coalesce(public._gbf_txt(l->>'name', 200), name),
     email               = coalesce(em, email),
     phone               = coalesce(public._gbf_txt(l->>'phone', 40), phone),
+    business            = coalesce(public._gbf_txt(l->>'business', 300), business),
+    automate_first      = coalesce(public._gbf_txt(l->>'automate_first', 500), automate_first),
     website             = coalesce(public._gbf_txt(l->>'website', 300), website),
     offer               = coalesce(public._gbf_txt(l->>'offer', 500), offer),
     revenue             = coalesce(public._gbf_txt(l->>'revenue', 60), revenue),
