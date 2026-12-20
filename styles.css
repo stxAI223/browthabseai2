@@ -64,7 +64,7 @@ nav.main a:hover{color:var(--ink)}
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 45vw;min-height:clamp(660px,calc(100vh - 72px - 86px),800px);border-bottom:1px solid var(--rule)}
 .hero-copy{padding:64px 72px 64px max(var(--pad),calc((100vw - var(--wrap))/2));display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(54px,5.9vw,92px);max-width:13.5ch}
+.hero h1{font-size:clamp(44px,4.4vw,68px);max-width:15ch}
 .hero .sub{font-size:20px;line-height:1.5;max-width:28em;color:var(--ink-2);margin-top:28px}
 .hero .actions{display:flex;align-items:center;gap:28px;margin-top:36px;flex-wrap:wrap}
 .hero-photo{position:relative;background:#cfd2cc}
@@ -473,7 +473,7 @@ dialog.modal::backdrop{background:rgba(10,32,27,.62)}
   /* phone hero: headline, then the photo with the work order on it, then the pitch */
   .hero{display:flex;flex-direction:column}
   .hero-copy,.hero-copy>div{display:contents}
-  .hero h1{order:1;padding:32px var(--pad) 24px;font-size:clamp(44px,12.6vw,58px)}
+  .hero h1{order:1;padding:32px var(--pad) 24px;font-size:clamp(38px,10.4vw,48px)}
   .hero-photo{order:2;height:auto;background:transparent;padding-top:150px}
   .hero-photo>img{height:230px;bottom:auto}
   .hero-photo .cap{top:12px;right:12px}

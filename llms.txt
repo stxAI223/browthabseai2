@@ -1,8 +1,8 @@
 # Growth Base AI
 
-> Cold email lead generation and appointment setting for workplace providers: the B2B companies businesses hire when they move, grow or open an office. Growth Base AI watches for companies that are raising money, hiring fast, signing new office leases, opening locations or relocating, emails the person who picks the vendor, handles the replies and books meetings on the client's calendar. Founded and run by Salvador Santolucito in Austin, Texas.
+> Cold email lead generation and appointment setting for commercial service and supply companies: B2B companies that sell services or supplies to other businesses' offices and buildings. Growth Base AI finds businesses that need what the client sells, emails the person who picks the vendor, handles the replies and books meetings on the client's calendar. Founded and run by Salvador Santolucito in Austin, Texas.
 
-- Who it's for: security and access control integrators, office furniture dealers, AV integrators, office movers and corporate event companies, with typical projects of $15K or more. Possible fits, decided on the call: fire protection, commercial signage and structured cabling. Not a fit: home services, trades, staffing agencies.
+- Who it's for: companies that service or supply other businesses' offices and facilities, where a commercial account is worth $15K or more a year. Not a fit: companies selling to homeowners or consumers, staffing agencies, marketing agencies, SaaS.
 - How it works: AI finds companies with a buying signal; every company is checked by hand; short cold emails go from separate, warmed-up domains (never the client's main domain); the client approves every email; replies are handled and meetings booked.
 - Results: two B2B campaigns generated $54,000 (2,200 emails, 20 opportunities) and $37,800 (1,600 emails, 14 opportunities) in pipeline; $400K+ in pipeline across 15+ B2B companies. Pipeline is opportunities times a $2,700 average deal, not revenue closed.
 - Contact: salvador@growthbaseai.com, +1 (737) 212-4270.

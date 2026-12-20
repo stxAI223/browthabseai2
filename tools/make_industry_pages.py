@@ -210,7 +210,7 @@ def page(p):
 <meta property="og:image" content="{O}images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Growth Base AI: outbound for workplace providers">
+<meta property="og:image:alt" content="Growth Base AI: outbound for commercial service and supply companies">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(p["title"])}">
 <meta name="twitter:description" content="{esc(p["desc"])}">
@@ -359,7 +359,7 @@ def page(p):
   <div class="wrap">
     <div class="sheethead"><span class="n">05</span><span>Other industries</span></div>
     <div class="split">
-      <h2 class="h2 d" id="more-h">The same system, for other workplace providers.</h2>
+      <h2 class="h2 d" id="more-h">The same system, for other service and supply companies.</h2>
       <p class="lede">Everyone a company hires when it moves, grows or opens an office. <a class="link" href="/#who">See all of them</a></p>
     </div>
     <div class="ind-links">{links}</div>

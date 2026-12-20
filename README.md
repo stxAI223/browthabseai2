@@ -18,7 +18,7 @@ The homepage is the agency site and has **no offer on it** (no guarantee, no mee
 
 ## Design
 
-The site is for **workplace providers**: security and access control, office furniture, AV and conference rooms, office movers, corporate events (fire protection, signage and structured cabling also fit). Not home services, trades or staffing. The look is office paperwork: opportunity slips on carbon copies, checkboxes, a red BOOKED stamp.
+The site is for **commercial service and supply companies**: B2B companies that sell services or supplies to other businesses' offices and buildings, with accounts worth $15K+ a year. Not companies selling to homeowners or consumers, staffing, marketing agencies or SaaS. Page copy never lists the niches. The look is office paperwork: opportunity slips on carbon copies, checkboxes, a red BOOKED stamp.
 
 - Fonts: Archivo (narrow and heavy for headlines) and IBM Plex Mono (only for "typed" field values), from Google Fonts.
 - Colours (top of `styles.css`): paper `#F4F3EE`, ledger green `#10332B`, canary `#F5E27F`, stamp red `#D4372A`.
