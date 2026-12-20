@@ -8,8 +8,10 @@ Plain static site (HTML, CSS, one script). No build step, no framework. Vercel s
 | Outreach landing page (no menu, kept out of Google) | `book.html` | `/book` |
 | After someone books | `thank-you.html` | `/thank-you` |
 | Not found | `404.html` | any bad link |
+| Ads and outreach funnel (application → questions → Calendly; kept out of Google) | `growth/index.html` | `/growth` |
+| After booking from `/growth` | `growth/thank-you.html` | `/growth/thank-you` |
 
-Shared: `styles.css`, `js/site.js` (booking popup + tracking), `images/`, `favicon.ico`.
+Shared: `styles.css`, `js/site.js` (booking popup + tracking), `images/`, `favicon.ico`. The `/growth` funnel has its own `css/growth.css` and `js/funnel.js`; its data setup is in `funnel-setup/GROWTH-FUNNEL.md`.
 
 The homepage is the agency site and has **no offer on it** (no guarantee, no meeting count, no prices). The offer and guarantee live only on `/book`, the page outreach links point to.
 

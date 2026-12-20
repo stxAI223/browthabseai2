@@ -51,7 +51,7 @@
       ]
     },
     {
-      "source": "/(book|thank-you)",
+      "source": "/(book|thank-you|growth|growth/thank-you)",
       "headers": [
         {
           "key": "X-Robots-Tag",
