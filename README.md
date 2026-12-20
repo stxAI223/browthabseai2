@@ -46,7 +46,7 @@ Not deployed (see `.vercelignore`): this README, `funnel-setup/` and `tools/`.
 
    The homepage's "terms in plain English" section also promises no shared leads, separate sending domains, approval of every email, and a weekly report. Change the copy in `index.html` and `book.html` if any of that isn't how you run it.
 4. **Founder photo.** `images/founder.jpg` is a small event photo. A sharper headshot (at least 1000 px wide) will look much better on the About card.
-5. **Video (optional).** Paste a YouTube link or id into `data-youtube=""` in `book.html` (before booking) and/or `thank-you.html` (after booking). The video block stays hidden until you do.
+5. **Video.** None on purpose: the site has no YouTube videos. The code in `js/site.js` and `js/funnel.js` still supports a `.vsl` slot if that ever changes.
 
 ## Deploy
 

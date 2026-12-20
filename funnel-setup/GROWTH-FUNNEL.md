@@ -23,7 +23,7 @@ Optional, paid Calendly plans only: so that bookings made through the "new tab" 
 
 ## Videos
 
-Put a YouTube ID in `data-youtube=""` on `data-vsl="landing"` (in `growth/index.html`) or `data-vsl="thankyou"` (in `growth/thank-you.html`). Empty means the slot stays hidden.
+None. The site has no YouTube videos, so both pages have no video slot. `js/funnel.js` still supports one (see the kit) if that ever changes.
 
 ## Tracking links
 
