@@ -303,12 +303,13 @@ section{position:relative}
 
 /* form fields written onto the work order */
 .fi label{display:block;font-size:13px;font-weight:600;font-stretch:88%;color:var(--ink-2);line-height:1.2}
-.fi input,.fi select{display:block;width:100%;margin-top:4px;padding:6px 0 4px;border:0;border-bottom:1.5px dashed var(--rule-2);background:transparent;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);border-radius:0;outline:0;min-height:38px}
+.fi input,.fi select,.fi textarea{display:block;width:100%;margin-top:4px;padding:6px 0 4px;border:0;border-bottom:1.5px dashed var(--rule-2);background:transparent;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);border-radius:0;outline:0;min-height:38px}
 .fi select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%2310332B' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:24px}
-.fi input::placeholder{color:#8d9c97;font-weight:400}
-.fi input:focus,.fi select:focus{border-bottom:2px solid var(--ink)}
-.fi input:focus-visible,.fi select:focus-visible{outline:0;border-bottom:2px solid var(--stamp)}
+.fi input::placeholder,.fi textarea::placeholder{color:#8d9c97;font-weight:400}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-bottom:2px solid var(--ink)}
+.fi input:focus-visible,.fi select:focus-visible,.fi textarea:focus-visible{outline:0;border-bottom:2px solid var(--stamp)}
 .fi input[aria-invalid=true],.fi select[aria-invalid=true]{border-bottom-color:var(--stamp)}
+.fi textarea{resize:vertical;min-height:84px;line-height:1.45}
 .fi .opt{font-weight:500;color:var(--ink-3)}
 .err{display:none;color:var(--stamp);font-size:14px;font-weight:600;margin-top:6px}
 .err.on{display:block}

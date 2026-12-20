@@ -294,13 +294,6 @@
   if (!form1) return;
 
   // Steps 2 and 3 live here so every page asks exactly the same questions.
-  var INDUSTRIES = ["Security and access control", "Office furniture", "AV and conference rooms", "Office moving and relocation",
-    "Corporate events", "Fire protection", "Commercial signage", "Structured cabling", "Something else"];
-  function chips(name, type, values) {
-    return '<div class="chips">' + values.map(function (v) {
-      return '<label class="chip"><input type="' + type + '" name="' + name + '" value="' + esc(v) + '"><span>' + esc(v) + "</span></label>";
-    }).join("") + "</div>";
-  }
   var holder = document.createElement("div");
   holder.innerHTML =
     '<dialog class="modal" id="apply-modal" aria-labelledby="m-title" data-step="2"><div class="wo">' +
@@ -309,26 +302,14 @@
         '<span class="no" id="m-count">Step 2 of 3</span>' +
         '<button class="m-x" type="button" id="m-close" aria-label="Close">&times;</button></div>' +
       '<form class="m-body" id="pane-2" novalidate>' +
-        '<h2 id="m-title">About your market</h2>' +
+        '<h2 id="m-title">Two quick questions</h2>' +
         '<p class="intro">So the call is about your business, not small talk.</p>' +
         '<div class="fi"><label for="q-website">Company website</label>' +
           '<input id="q-website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>' +
           '<p class="err" id="q-website-err">Please add your website.</p></div>' +
-        '<div class="fi"><label for="q-industry">What do you do?</label>' +
-          '<select id="q-industry" name="industry" required><option value="">Choose one</option>' +
-          INDUSTRIES.map(function (v) { return "<option>" + esc(v) + "</option>"; }).join("") + "</select>" +
-          '<p class="err" id="q-industry-err">Please choose one.</p></div>' +
-        '<div class="fi"><label for="q-area">Where do you sell? <span class="opt">(cities or region)</span></label>' +
-          '<input id="q-area" name="service_area" type="text" autocomplete="off" placeholder="e.g. Austin and San Antonio"></div>' +
-        '<fieldset class="q" data-name="revenue" data-required><legend>Yearly revenue</legend>' +
-          chips("revenue", "radio", ["Under $1M", "$1M–$3M", "$3M–$5M", "$5M–$10M", "$10M+"]) + "</fieldset>" +
-        '<fieldset class="q" data-name="contract_value" data-required><legend>What\'s a typical project worth?</legend>' +
-          chips("contract_value", "radio", ["Under $15K", "$15K–$50K", "$50K–$150K", "$150K+"]) + "</fieldset>" +
-        '<fieldset class="q" data-name="lead_sources"><legend>Where does new work come from today? <span class="opt">(pick any)</span></legend>' +
-          chips("lead_sources", "checkbox", ["Referrals", "Brokers and GCs", "RFPs", "Cold calls or email", "Ads or SEO", "Not consistent yet"]) + "</fieldset>" +
-        '<fieldset class="q" data-name="timeline" data-required><legend>When would you want to start?</legend>' +
-          chips("timeline", "radio", ["Right away", "In the next 30 days", "Just looking"]) + "</fieldset>" +
-        '<p class="err" id="q-err" role="alert">Please answer the questions marked in red.</p>' +
+        '<div class="fi"><label for="q-topic">What do you want to talk about? <span class="opt">(optional)</span></label>' +
+          '<textarea id="q-topic" name="topic" rows="3" maxlength="500" placeholder="e.g. getting more office build-out projects in Austin"></textarea></div>' +
+        '<p class="err" id="q-err" role="alert">Please add your website.</p>' +
         '<button class="btn wide" type="submit" data-track="step2_submit">Next: pick a time <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="2"/></svg></button>' +
         '<p class="m-note">Your answers go straight to Salvador, nobody else.</p>' +
       "</form>" +
@@ -408,59 +389,32 @@
   modal.addEventListener("cancel", function (e) { e.preventDefault(); closeModal(); });
   $("#m-close").addEventListener("click", closeModal);
 
-  /* ---------- step 2: qualifying questions ---------- */
-  var RADIO_QS = ["revenue", "contract_value", "timeline"];
-  // Industry pages (e.g. /lead-generation-for-office-movers) set data-industry so the question starts answered.
-  var pageIndustry = document.body.getAttribute("data-industry");
-  if (pageIndustry && !(answers && answers.industry)) form2.elements.industry.value = pageIndustry;
+  /* ---------- step 2: two quick questions (website required, topic optional) ---------- */
+  // Industry pages (e.g. /lead-generation-for-office-movers) set data-industry; it's saved with the answers.
+  var pageIndustry = document.body.getAttribute("data-industry") || "";
+  var siteInput = form2.elements.website, topicInput = form2.elements.topic;
   if (answers) {
-    if (answers.website) form2.elements.website.value = answers.website;
-    if (answers.industry) form2.elements.industry.value = answers.industry;
-    if (answers.service_area) form2.elements.service_area.value = answers.service_area;
-    RADIO_QS.forEach(function (k) {
-      var r = $$('input[name="' + k + '"]', form2).filter(function (i) { return i.value === answers[k]; })[0];
-      if (r) r.checked = true;
-    });
-    (answers.lead_sources || "").split(", ").forEach(function (v) {
-      var c = $$('input[name="lead_sources"]', form2).filter(function (i) { return i.value === v; })[0];
-      if (c) c.checked = true;
-    });
+    if (answers.website) siteInput.value = answers.website;
+    if (answers.topic) topicInput.value = answers.topic;
   }
-  $$("input, select", form2).forEach(function (inp) {
-    inp.addEventListener("change", function () {
-      var q = inp.closest(".q"); if (q) q.classList.remove("bad");
-      track("field_filled", { form: "questions", field: inp.name, value: inp.type === "text" ? undefined : inp.value });
-    });
+  siteInput.addEventListener("input", function () {
+    if (siteInput.value.trim().length >= 3) { setErr(siteInput, $("#q-website-err"), false); $("#q-err").classList.remove("on"); }
+  });
+  [siteInput, topicInput].forEach(function (inp) {
+    inp.addEventListener("change", function () { track("field_filled", { form: "questions", field: inp.name }); });
   });
   form2.addEventListener("submit", function (e) {
     e.preventDefault();
-    var site = form2.elements.website, industry = form2.elements.industry;
-    var badSite = site.value.trim().length < 3;
-    var badIndustry = !industry.value;
-    setErr(site, $("#q-website-err"), badSite);
-    setErr(industry, $("#q-industry-err"), badIndustry);
-    var missing = [];
-    $$(".q[data-required]", form2).forEach(function (q) {
-      var ok = !!$("input:checked", q);
-      q.classList.toggle("bad", !ok);
-      if (!ok) missing.push(q.getAttribute("data-name"));
-    });
-    $("#q-err").classList.toggle("on", missing.length > 0);
-    if (badSite || badIndustry || missing.length) {
-      track("form_error", { form: "questions", fields: (badSite ? ["website"] : []).concat(badIndustry ? ["industry"] : [], missing).join(",") });
-      if (badSite) site.focus(); else if (badIndustry) industry.focus();
+    var bad = siteInput.value.trim().length < 3;
+    setErr(siteInput, $("#q-website-err"), bad);
+    $("#q-err").classList.toggle("on", bad);
+    if (bad) {
+      track("form_error", { form: "questions", fields: "website" });
+      siteInput.focus();
       return;
     }
-    function val(n) { var c = $('input[name="' + n + '"]:checked', form2); return c ? c.value : ""; }
-    answers = {
-      website: site.value.trim(),
-      industry: industry.value,
-      service_area: form2.elements.service_area.value.trim(),
-      revenue: val("revenue"),
-      contract_value: val("contract_value"),
-      lead_sources: $$('input[name="lead_sources"]:checked', form2).map(function (c) { return c.value; }).join(", "),
-      timeline: val("timeline")
-    };
+    answers = { website: siteInput.value.trim(), topic: topicInput.value.trim() };
+    if (pageIndustry) answers.industry = pageIndustry;
     writeJSON(LS, "gba_answers", answers);
     track("apply_step2", { form: "questions" }, Object.assign({ status: "Qualified", qualified_at: nowISO() }, answers));
     setStep(3);
