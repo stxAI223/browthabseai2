@@ -327,6 +327,9 @@
   /* ---------- thank-you page ---------- */
   var fname = SS.getItem("gbf_first_name") || savedContact().first || "";
   if (fname) $$("[data-first-name]").forEach(function (n) { n.textContent = fname; n.parentNode.hidden = false; });
+  // where the calendar invite went (the email they gave in step 1, which Calendly was prefilled with)
+  var bookedEmail = savedContact().email || new URLSearchParams(location.search).get("invitee_email") || "";
+  if (bookedEmail) $$("[data-email]").forEach(function (n) { n.textContent = bookedEmail; n.parentNode.hidden = false; });
 
   // Bookings made outside the popup (new-tab fallback) arrive here through Calendly's
   // "redirect after booking" setting, which adds event details to the URL.

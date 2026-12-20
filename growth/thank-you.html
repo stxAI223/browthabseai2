@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>You're Booked | Growth Base AI</title>
-<meta name="claude:search" content="Thank-you page for the Growth Base AI /growth funnel, shown after someone books a strategy call. Greets them by first name, has an optional video, three before-the-call steps, a short explainer on why most cold email never books a call, numbers from real campaigns and a reschedule note. Paper background with a faint square grid, ledger green and canary.">
+<meta name="claude:search" content="Thank-you page for the Growth Base AI /growth funnel, shown after someone books a strategy call. Greets them by first name and shows the email their invite went to, asks them to accept the invite, has an optional video, three before-the-call steps, a timeline showing that workplace providers lose projects to earlier vendors, why most cold email never books a call, what happens on the call, why starting sooner matters, real campaign numbers and a reschedule note. Paper background with a faint square grid, ledger green and canary.">
 <meta name="description" content="Your strategy call with Growth Base AI is booked. Here's what's next.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#10332B">
@@ -30,9 +30,8 @@
 <section class="t-hero">
   <div class="wrap">
     <p class="t-badge">Your call is booked</p>
-    <h1>You're in<span hidden>, <span data-first-name></span></span>.<span data-if-video hidden> <span class="mark">Watch this</span> before we talk.</span><span data-if-novideo> <span class="mark">Here's what's next.</span></span></h1>
-    <p class="g-sub" data-if-video hidden>It's short. It walks you through how the system works, so we can spend the call on <b>your</b> market instead of the basics.</p>
-    <p class="g-sub" data-if-novideo>Your confirmation email is on its way. A little prep below means we can spend the call on <b>your</b> market instead of the basics.</p>
+    <h1>You're booked<span hidden>, <span data-first-name></span></span>.<span data-if-video hidden> <span class="hl">Watch this</span> before we talk.</span><span data-if-novideo> <span class="hl">Now make it count.</span></span></h1>
+    <p class="g-sub">Your calendar invite is on its way<span hidden> to <b data-email></b></span>. <b>Accept it now</b> so the time is held for you, then give the next five minutes to this page. It's what we'll build on during the call.</p>
 
     <div class="vsl-wrap">
       <!-- VIDEO: put the YouTube video ID in data-youtube. Empty = hidden. -->
@@ -41,22 +40,22 @@
 
     <div class="t-steps" data-section="next_steps">
       <div class="t-step">
-        <p class="n">01</p>
-        <h3>Check your inbox</h3>
-        <p>Your confirmation and calendar invite are there now. Add it to your calendar so it doesn't get buried.</p>
+        <p class="n">01 · Now</p>
+        <h3>Accept the invite</h3>
+        <p>Open the email from Calendly and add the call to your calendar. If the time stops working, reschedule from that email. Don't skip it.</p>
       </div>
       <div class="t-step" data-if-video hidden>
-        <p class="n">02</p>
+        <p class="n">02 · Today</p>
         <h3>Watch the video</h3>
         <p>The one above. It answers the usual first questions, so the call goes further.</p>
       </div>
       <div class="t-step" data-if-novideo>
-        <p class="n">02</p>
-        <h3>Think of your best accounts</h3>
-        <p>The last few companies you won, and what was happening at them when they bought. That's who we look for.</p>
+        <p class="n">02 · Before the call</p>
+        <h3>Pick your five best wins</h3>
+        <p>The last few projects you won, and what was happening at those companies when they bought: a move, a raise, a hiring push. That's the signal we'll look for.</p>
       </div>
       <div class="t-step">
-        <p class="n">03</p>
+        <p class="n">03 · Before the call</p>
         <h3>Bring two numbers</h3>
         <p>What a typical project is worth to you, and how many more you could take on next quarter.</p>
       </div>
@@ -64,10 +63,27 @@
   </div>
 </section>
 
+<section class="t-why" data-section="problem">
+  <div class="wrap">
+    <div class="g-head">
+      <p class="kick">The real problem</p>
+      <h2>You're not losing projects to better vendors. You're losing them to earlier ones.</h2>
+      <p>When a company signs a lease, raises a round or starts hiring fast, someone gets told to sort out desks, badges, cameras, meeting rooms, movers or an offsite. They start with whoever is already in their inbox.</p>
+    </div>
+    <ol class="t-line" aria-label="How a workplace project gets decided">
+      <li class="us"><span class="flag">We reach them here</span><b>The signal</b><span>A lease is signed, a round closes, 30 roles get posted.</span></li>
+      <li><b>The shortlist</b><span>They ask around and reply to the vendors who wrote first.</span></li>
+      <li class="them"><span class="flag">Most vendors hear about it here</span><b>Quotes or an RFP</b><span>You're compared on price against a spec someone else wrote.</span></li>
+      <li><b>Move-in</b><span>The vendor is picked and the budget is spent.</span></li>
+    </ol>
+    <p class="t-note">Referrals and RFPs put you at step three. Our job is to put you at step one, before there's a shortlist.</p>
+  </div>
+</section>
+
 <section class="t-why" data-section="why_outbound_fails">
   <div class="wrap">
     <div class="g-head">
-      <p class="kick">While you wait</p>
+      <p class="kick">If you've tried cold email</p>
       <h2>Why most cold email never books a call.</h2>
       <p>If you've tried outbound before and it went nowhere, it was almost certainly one of these.</p>
     </div>
@@ -75,7 +91,7 @@
       <div>
         <b>01</b>
         <h3>It lands in spam.</h3>
-        <p>Sending from your main domain, with no warm-up, burns your reputation fast. We send from dedicated domains, fully authenticated and warmed up before a single campaign goes out.</p>
+        <p>Sending from your main domain, with no warm-up, burns your reputation fast. We send from separate domains, authenticated and warmed up before a single campaign goes out.</p>
       </div>
       <div>
         <b>02</b>
@@ -88,11 +104,26 @@
         <p>Pitches get ignored. Every email we send opens with what just changed at their company, so it reads like you noticed, because you did.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="t-why" data-section="agenda">
+  <div class="wrap">
+    <div class="g-head">
+      <p class="kick">On the call</p>
+      <h2>30 minutes. You leave with a plan.</h2>
+      <p>No slides about us. The call is about your market.</p>
+    </div>
+    <ol class="t-agenda">
+      <li><span class="m">First 10 min</span><h3>Your market</h3><p>We look together at the companies moving and growing in the areas you sell to, and which of them fit your kind of project.</p></li>
+      <li><span class="m">Next 10 min</span><h3>Your first campaign</h3><p>The signals we'd watch, the people we'd email and what the first email would say.</p></li>
+      <li><span class="m">Last 10 min</span><h3>A straight answer</h3><p>Whether it's a fit, what it costs, and how the guarantee works: 10 qualified meetings in 90 days, or you don't pay.</p></li>
+    </ol>
 
     <div class="t-cost" data-section="urgency">
       <h3>Why it pays to start sooner</h3>
       <p>New sending domains need <strong>2–3 weeks of warm-up</strong> before a campaign can go out at full volume. That clock only starts once we begin.</p>
-      <p>Meanwhile the companies signing leases this month are choosing vendors <span class="em">your competitors are already talking to</span>. That's why we use the call to map out your first campaign, so you can start right away if it's a fit.</p>
+      <p>Meanwhile, the companies signing leases this month are choosing vendors now, <span class="em">from whoever reaches them first</span>. Come ready to decide. If it's a fit, you'll know exactly what happens next before the call ends.</p>
     </div>
   </div>
 </section>
@@ -108,13 +139,14 @@
       <div><strong>44</strong><span>opportunities from about 1,300 leads reached</span></div>
       <div><strong>$400K+</strong><span>pipeline generated across 12+ B2B companies</span></div>
     </div>
+    <p class="t-note">Pipeline is opportunities created times the client's average deal ($2,700), not revenue closed.</p>
   </div>
 </section>
 
 <section class="g-close" data-section="reschedule">
   <div class="wrap t-resched">
     <h2>Can't make it anymore?</h2>
-    <p>No problem. Use the reschedule link in your confirmation email and pick a time that suits you better. Salvador runs every call himself, so a quick heads-up lets him offer the slot to someone else. You can also reach him at <a href="mailto:salvador@growthbaseai.com">salvador@growthbaseai.com</a>.</p>
+    <p>Use the reschedule link in your confirmation email and pick a time that works. Salvador runs every call himself, so a quick heads-up lets him give the slot to someone else. You can also reach him at <a href="mailto:salvador@growthbaseai.com">salvador@growthbaseai.com</a>.</p>
   </div>
 </section>
 
