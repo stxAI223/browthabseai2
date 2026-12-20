@@ -11,11 +11,11 @@
 
   var CONFIG = {
     // Supabase project URL (https://xxxx.supabase.co) and its publishable/anon key.
-    supabaseUrl: ""   /* Growth Base AI's own Supabase project URL (see funnel-setup/README.md) */,
-    supabaseKey: ""   /* its publishable/anon key, never the service_role key */,
+    supabaseUrl: "https://ezduddodxtycdxxvehxp.supabase.co"   /* Supabase project "Growth Base AI" */,
+    supabaseKey: "sb_publishable_A2-OINKZ3eMyaIzT67fYOQ_BdgpJB8x"   /* publishable key: safe in the page. Never the secret/service_role key */,
     // Alternative: a webhook URL. If both are empty, nothing is sent and events only go to the console.
     endpoint: "",
-    // TODO: swap for a Growth Base AI event; this link still shows "SS Growth Automation".
+    // Shared with SS Growth Automation on purpose (free Calendly plan allows one event).
     calendly: "https://calendly.com/salvador-ai/new-meeting",
     thankYou: "/growth/thank-you"
   };
