@@ -2,7 +2,15 @@
 
 `/growth` and `/grow/thank-you` are a copy of the SS Growth Automation `/grow` funnel, rebranded for Growth Base AI. Behaviour and tracking are the same; the files are `growth/index.html`, `growth/thank-you.html`, `css/growth.css` and `js/funnel.js`.
 
-**Connected (2026-12-20)** to the Supabase project **Growth Base AI** (`ezduddodxtycdxxvehxp`, us-west-2, free plan), kept separate from the SS Growth Automation project so their reports don't mix. `growth-supabase.sql` is already applied there; run it again only on a fresh project.
+**Connected (2026-12-21)** to the **SS Growth main** Supabase project (`tiuebyokvwzcygpwiojt`): one database for both businesses. `/grow` (`js/funnel.js`) and every other page's booking popup (`js/site.js`: home, `/book`, industry pages) send there through its `track(jsonb)` function, which comes from the same kit as `growth-supabase.sql` (its helpers are named `_ssg_*`). Don't run `growth-supabase.sql` on that project; it already has everything. That project also copies applicants into `people` automatically.
+
+How the dashboard tells the two sites apart: every event carries the full page URL in `data.url` (host `www.growthbaseai.com`), and each lead keeps its first `landing_url`. Growth Base AI's `page` labels are `growth` (/grow), `thank-you` (/grow/thank-you and /thank-you), `home`, `book` and the industry pages' labels.
+
+Main-site popup answers go into existing `leads` columns: company website → `website`, "What do you want to talk about?" → `automate_first`, the industry page it was sent from → `business`.
+
+**Your own visits:** open any page once with `?notrack=1` (e.g. `https://www.growthbaseai.com/?notrack=1`) on each browser you use, and that browser stops sending anything. `?notrack=0` turns it back on.
+
+The old **Growth Base AI** project (`ezduddodxtycdxxvehxp`) is no longer written to. It's kept as a backup for now; it's free-plan, so it may pause after a week without traffic.
 
 See your leads in Supabase → Table Editor → `leads`, or in the SQL Editor:
 

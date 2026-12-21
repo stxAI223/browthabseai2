@@ -1,14 +1,18 @@
 /* Growth Base AI: booking flow + tracking, used on every page.
    Booking: step 1 is the form on the page (name, email, phone), step 2 is the questions popup,
    step 3 is Calendly inside the popup. Booking sends people to /thank-you.
-   Tracking: every step is sent to CONFIG.endpoint as JSON (the Google Sheet web app in
-   funnel-setup/leads-sheet.gs). Leave endpoint empty and events only go to the browser console. */
+   Tracking: every event goes to the shared Supabase project (the SS Growth main project), through
+   its public track() function, in small batches: the same pipe /grow uses (js/funnel.js). The key is
+   the public "publishable" key, which can only call track(); it can't read anything.
+   Open any page with ?notrack=1 once and this browser stops counting (?notrack=0 turns it back on). */
 (function () {
   "use strict";
 
   var CONFIG = {
-    // Paste the Apps Script web app URL here (ends in /exec). See funnel-setup/README.md.
-    endpoint: "",
+    // One database for both businesses: the SS Growth main project. The dashboard tells the two
+    // sites apart by the page URL that rides along in every event's data.url.
+    supabaseUrl: "https://tiuebyokvwzcygpwiojt.supabase.co"   /* Supabase project: SS Growth main (shared) */,
+    supabaseKey: "sb_publishable_PjlPXrZJrHxiYLW1l27AWg_UPINiQOX"   /* publishable key: safe in the page. Never the secret/service_role key */,
     calendly: "https://calendly.com/salvador-ai/new-meeting",
     thankYou: "/thank-you"
   };
@@ -31,6 +35,12 @@
   function nowISO() { return new Date().toISOString(); }
 
   $$("[data-year]").forEach(function (n) { n.textContent = String(new Date().getFullYear()); });
+
+  /* ---------- your own visits: ?notrack=1 / ?notrack=0 (shared with js/funnel.js) ---------- */
+  var QS = new URLSearchParams(location.search);
+  if (QS.get("notrack") === "1") LS.setItem("gb_notrack", "1");
+  if (QS.get("notrack") === "0") LS.removeItem("gb_notrack");
+  var NOTRACK = LS.getItem("gb_notrack") === "1";
 
   /* ---------- who is this, and where did they come from ---------- */
   var PAGE = document.body.getAttribute("data-page") || location.pathname;
@@ -66,25 +76,47 @@
   }
   var DEVICE = deviceType();
 
-  /* ---------- sending ---------- */
-  function send(payload, leaving) {
-    var body = JSON.stringify(payload);
-    if (!CONFIG.endpoint) {
-      (window.gbaEvents = window.gbaEvents || []).push(payload);
-      if (window.console && console.debug) console.debug("[funnel]", payload.event, payload);
-      return;
-    }
-    if (leaving && navigator.sendBeacon) {
-      try { if (navigator.sendBeacon(CONFIG.endpoint, new Blob([body], { type: "text/plain;charset=UTF-8" }))) return; } catch (e) {}
-    }
+  /* ---------- sending (queued, batched; straight away for form steps and bookings,
+     and on the way out when the tab is hidden or closed) ---------- */
+  var SB = CONFIG.supabaseUrl && CONFIG.supabaseKey;
+  var queue = [], flushTimer = null;
+  function post(batch, leaving) {
+    var body = JSON.stringify({ events: batch });
     try {
-      fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: body });
+      fetch(CONFIG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/track", {
+        method: "POST", credentials: "omit", keepalive: body.length < 60000,
+        headers: { "Content-Type": "application/json", "apikey": CONFIG.supabaseKey },
+        body: body
+      }).then(function (r) {
+        // one retry for anything that didn't land (network blip)
+        if (!r.ok && !leaving) setTimeout(function () { post(batch, true); }, 4000);
+      }, function () { if (!leaving) setTimeout(function () { post(batch, true); }, 4000); });
     } catch (e) {}
   }
+  function flush(leaving) {
+    clearTimeout(flushTimer); flushTimer = null;
+    while (queue.length) post(queue.splice(0, 40), leaving);
+  }
+  var URGENT = { apply_step1: 1, apply_step2: 1, call_booked: 1 };
+  function send(payload, leaving) {
+    if (NOTRACK || !SB) {
+      (window.gbaEvents = window.gbaEvents || []).push(payload);
+      if (window.console && console.debug) console.debug("[funnel]" + (NOTRACK ? " (notrack, not sent)" : ""), payload.event, payload);
+      return;
+    }
+    queue.push(payload);
+    if (leaving) flush(true);
+    else if (URGENT[payload.event]) flush(false);
+    else if (!flushTimer) flushTimer = setTimeout(function () { flush(false); }, 3000);
+  }
+  addEventListener("pagehide", function () { flush(true); });
 
-  // What we know about this person, attached to every update of their row in the Leads tab.
+  // What we know about this person, attached to every update of their lead row.
+  // Contact details ride along every time, so one lost request never loses them.
   function leadContext() {
+    var c = readJSON(LS, "gba_contact") || {};
     return {
+      name: c.name || "", email: c.email || "", phone: c.phone || "",
       device: DEVICE,
       visits: parseInt(LS.getItem("gba_visits"), 10) || 1,
       vsl_watched_pct: parseInt(LS.getItem("gba_vsl_landing"), 10) || 0,
@@ -111,7 +143,8 @@
       utm_content: last.utm_content || first.utm_content || "",
       ref: last.ref || first.ref || "",
       device: DEVICE,
-      data: data || {}
+      // the full page URL rides along with every event: it's how the dashboard tells the sites apart
+      data: Object.assign({ url: location.href.split("#")[0] }, data || {})
     };
     if (lead) p.lead = Object.assign(leadContext(), lead);
     send(p, leaving);
@@ -416,7 +449,10 @@
     answers = { website: siteInput.value.trim(), topic: topicInput.value.trim() };
     if (pageIndustry) answers.industry = pageIndustry;
     writeJSON(LS, "gba_answers", answers);
-    track("apply_step2", { form: "questions" }, Object.assign({ status: "Qualified", qualified_at: nowISO() }, answers));
+    // Stored in the shared leads table's existing columns: website -> website,
+    // "What do you want to talk about?" -> automate_first, the industry page -> business.
+    track("apply_step2", { form: "questions", topic: answers.topic, industry: pageIndustry },
+      { status: "Qualified", qualified_at: nowISO(), website: answers.website, automate_first: answers.topic, business: pageIndustry });
     setStep(3);
   });
 
@@ -466,7 +502,7 @@
       track("call_booked", { calendly_event: evUri, calendly_invitee: invUri },
         Object.assign({ status: "Booked", booked_at: nowISO(), calendly_event: evUri, calendly_invitee: invUri }, contact.email ? { email: contact.email } : {}));
       $(".cal-alt", pane3).textContent = "You're booked. Taking you to the next step…";
-      setTimeout(function () { location.href = CONFIG.thankYou; }, 1400);
+      setTimeout(function () { flush(true); location.href = CONFIG.thankYou; }, 1400);
     }
   });
 

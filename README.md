@@ -37,7 +37,7 @@ Not deployed (see `.vercelignore`): this README, `funnel-setup/` and `tools/`.
 ## Before it goes live
 
 1. **Calendly.** Both funnels use the SS Growth Automation event on purpose (free Calendly plan), so the booking step shows that name.
-2. **Lead tracking.** Follow `funnel-setup/README.md` (about 3 minutes), then paste the web-app URL into `CONFIG.endpoint` in `js/site.js`. Until then, bookings still work but nothing reaches the sheet.
+2. **Lead tracking.** Done (2026-12-21): every page sends to the shared SS Growth main Supabase project. See `funnel-setup/GROWTH-FUNNEL.md`. (`funnel-setup/README.md` and `leads-sheet.gs` are the old Google Sheet option, no longer used.)
 3. **Guarantee terms.** `/book` says, in writing:
    - a meeting counts only if it actually happens; no-shows don't count and aren't charged
    - the 90 days start on campaign launch day, after 2–3 weeks of setup and warm-up
@@ -71,7 +71,7 @@ It's live about a minute later. There's no build step; in Vercel the framework i
 
 ## Links for outreach
 
-Send people to `/book` with UTM tags so the sheet shows where each lead came from:
+Send people to `/book` with UTM tags so the dashboard shows where each lead came from:
 
 ```
 https://www.growthbaseai.com/book?utm_source=email&utm_campaign=furniture-austin
@@ -82,5 +82,5 @@ https://www.growthbaseai.com/book?utm_source=linkedin
 
 - Words: edit the HTML files directly.
 - Colors and spacing: `styles.css` (the variables at the top).
-- Booking questions: `js/site.js`, in the popup template under "booking, step 1". One copy serves both pages. If you add or rename a question, add the same column to `LEAD_HEADERS` in `funnel-setup/leads-sheet.gs`.
+- Booking questions: `js/site.js`, in the popup template under "booking, step 1". One copy serves both pages. If you add a question, map it onto an existing column of the shared `leads` table (see `funnel-setup/GROWTH-FUNNEL.md`); don't change that project's tables.
 - Preview locally: `npx serve .` in this folder, then open the address it prints. Links use paths from the site root (`/styles.css`), so opening the HTML file directly won't load the styles.

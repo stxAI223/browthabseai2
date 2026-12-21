@@ -3,7 +3,7 @@
    form steps and bookings, and on the way out when the tab is hidden or closed).
    Where they go:
      - Supabase (default): set supabaseUrl + supabaseKey. Tables and the track() function
-       come from funnel-setup/growth-supabase.sql. The key is the public "publishable"/anon key,
+       come from the same kit as funnel-setup/growth-supabase.sql (helpers named _ssg_* there). The key is the public "publishable"/anon key,
        which can only call track(); it can't read anything.
      - or any webhook that accepts a JSON POST (n8n, Zapier, a Google Sheet script): set endpoint instead. */
 (function () {
@@ -11,8 +11,10 @@
 
   var CONFIG = {
     // Supabase project URL (https://xxxx.supabase.co) and its publishable/anon key.
-    supabaseUrl: "https://ezduddodxtycdxxvehxp.supabase.co"   /* Supabase project "Growth Base AI" */,
-    supabaseKey: "sb_publishable_A2-OINKZ3eMyaIzT67fYOQ_BdgpJB8x"   /* publishable key: safe in the page. Never the secret/service_role key */,
+    // One database for both businesses: the SS Growth main project. The dashboard tells the two
+    // sites apart by the page URL that rides along in every event's data.url.
+    supabaseUrl: "https://tiuebyokvwzcygpwiojt.supabase.co"   /* Supabase project: SS Growth main (shared) */,
+    supabaseKey: "sb_publishable_PjlPXrZJrHxiYLW1l27AWg_UPINiQOX"   /* publishable key: safe in the page. Never the secret/service_role key */,
     // Alternative: a webhook URL. If both are empty, nothing is sent and events only go to the console.
     endpoint: "",
     // Shared with SS Growth Automation on purpose (free Calendly plan allows one event).
@@ -35,6 +37,13 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* ---------- your own visits: open any page with ?notrack=1 once and this browser stops counting
+     (?notrack=0 turns it back on). Shared with js/site.js. ---------- */
+  var QS = new URLSearchParams(location.search);
+  if (QS.get("notrack") === "1") LS.setItem("gb_notrack", "1");
+  if (QS.get("notrack") === "0") LS.removeItem("gb_notrack");
+  var NOTRACK = LS.getItem("gb_notrack") === "1";
 
   /* ---------- who is this, and where did they come from ---------- */
   var PAGE = document.body.getAttribute("data-page") || location.pathname;
@@ -104,7 +113,7 @@
     while (queue.length && (SB || CONFIG.endpoint)) post(queue.splice(0, 40), leaving);
   }
   function send(payload, now) {
-    if (!SB && !CONFIG.endpoint) {
+    if (NOTRACK || (!SB && !CONFIG.endpoint)) {
       (window.gbaFunnelEvents = window.gbaFunnelEvents || []).push(payload);
       if (window.console && console.debug) console.debug("[funnel]", payload.event, payload);
       return;
@@ -149,7 +158,8 @@
       utm_content: att.utm_content || "",
       ref: att.ref || "",
       device: DEVICE,
-      data: data || {}
+      // the full page URL rides along with every event: it's how the dashboard tells the sites apart
+      data: Object.assign({ url: location.href.split("#")[0] }, data || {})
     };
     if (lead) p.lead = Object.assign(leadContext(), lead);
     send(p, !!URGENT[event]);
