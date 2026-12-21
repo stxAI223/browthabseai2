@@ -1,4 +1,4 @@
-/* Growth Base AI: booking funnel + tracking (/growth, /growth/thank-you).
+/* Growth Base AI: booking funnel + tracking (/grow, /grow/thank-you).
    Events are queued and sent in small batches (a few seconds apart, straight away for
    form steps and bookings, and on the way out when the tab is hidden or closed).
    Where they go:
@@ -17,7 +17,7 @@
     endpoint: "",
     // Shared with SS Growth Automation on purpose (free Calendly plan allows one event).
     calendly: "https://calendly.com/salvador-ai/new-meeting",
-    thankYou: "/growth/thank-you"
+    thankYou: "/grow/thank-you"
   };
 
   /* ---------- storage that never throws (private mode, blocked cookies) ---------- */
@@ -468,7 +468,7 @@
   modal.addEventListener("cancel", function (e) { e.preventDefault(); closeModal(false); });
   $("#m-close").addEventListener("click", function () { closeModal(false); });
   addEventListener("popstate", function () { if (historyPushed) closeModal(true); });
-  // coming back to /growth from the thank-you page (back button): don't show a stale "booked" popup
+  // coming back to /grow from the thank-you page (back button): don't show a stale "booked" popup
   addEventListener("pageshow", function (e) {
     if (e.persisted && LS.getItem("gbf_booked") === "1" && (modal.open || modal.hasAttribute("open"))) {
       historyPushed = false;

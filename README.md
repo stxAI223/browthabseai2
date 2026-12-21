@@ -9,8 +9,8 @@ Plain static site (HTML, CSS, one script). No build step, no framework. Vercel s
 | Outreach landing page (no menu, kept out of Google) | `book.html` | `/book` |
 | After someone books | `thank-you.html` | `/thank-you` |
 | Not found | `404.html` | any bad link |
-| Ads and outreach funnel (application → questions → Calendly; kept out of Google) | `growth/index.html` | `/growth` |
-| After booking from `/growth` | `growth/thank-you.html` | `/growth/thank-you` |
+| Ads and outreach funnel (application → questions → Calendly; kept out of Google) | `grow/index.html` | `/grow` (old `/growth` links redirect) |
+| After booking from `/grow` | `grow/thank-you.html` | `/grow/thank-you` |
 
 Shared: `styles.css`, `js/site.js` (booking popup + tracking), `images/`, `favicon.ico`. The `/growth` funnel has its own `css/growth.css` and `js/funnel.js`; its data setup is in `funnel-setup/GROWTH-FUNNEL.md`.
 
@@ -28,7 +28,7 @@ Not deployed (see `.vercelignore`): this README, `funnel-setup/` and `tools/`.
 
 ## SEO
 
-- Only `/` and the five industry pages are meant for Google; they are the only pages in `sitemap.xml`. `/book`, `/thank-you`, `/growth` and `/growth/thank-you` are `noindex` on purpose (outreach and ads traffic).
+- Only `/` and the five industry pages are meant for Google; they are the only pages in `sitemap.xml`. `/book`, `/thank-you`, `/grow` and `/grow/thank-you` are `noindex` on purpose (outreach and ads traffic).
 - The industry pages are generated: edit the copy in `tools/make_industry_pages.py`, then run `python3 -I tools/make_industry_pages.py .` It reuses the homepage's header, results, form and footer, so run it again after changing those in `index.html`.
 - Each indexable page has a unique title and description, a canonical URL, Open Graph and Twitter tags, and structured data (organization, services, breadcrumbs, FAQ).
 - `llms.txt` is a plain summary of the site for AI search tools. Keep its numbers in step with the pages.

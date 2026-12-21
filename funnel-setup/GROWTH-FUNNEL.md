@@ -1,6 +1,6 @@
-# /growth funnel: data setup
+# /grow funnel: data setup
 
-`/growth` and `/growth/thank-you` are a copy of the SS Growth Automation `/grow` funnel, rebranded for Growth Base AI. Behaviour and tracking are the same; the files are `growth/index.html`, `growth/thank-you.html`, `css/growth.css` and `js/funnel.js`.
+`/growth` and `/grow/thank-you` are a copy of the SS Growth Automation `/grow` funnel, rebranded for Growth Base AI. Behaviour and tracking are the same; the files are `growth/index.html`, `growth/thank-you.html`, `css/growth.css` and `js/funnel.js`.
 
 **Connected (2026-12-20)** to the Supabase project **Growth Base AI** (`ezduddodxtycdxxvehxp`, us-west-2, free plan), kept separate from the SS Growth Automation project so their reports don't mix. `growth-supabase.sql` is already applied there; run it again only on a fresh project.
 
@@ -17,9 +17,9 @@ The page holds only the publishable key, which can call `track()` and nothing el
 ## Settings in `js/funnel.js`
 
 - `calendly`: shared with SS Growth Automation on purpose (free Calendly plan), so the calendar shows that name.
-- `thankYou`: `/growth/thank-you`.
+- `thankYou`: `/grow/thank-you`.
 
-Optional, paid Calendly plans only: so that bookings made through the "new tab" fallback are counted too, set the event's redirect to `https://www.growthbaseai.com/growth/thank-you` and tick "Pass event details to your redirected page".
+Optional, paid Calendly plans only: so that bookings made through the "new tab" fallback are counted too, set the event's redirect to `https://www.growthbaseai.com/grow/thank-you` and tick "Pass event details to your redirected page".
 
 ## Videos
 
@@ -28,7 +28,7 @@ None. The site has no YouTube videos, so both pages have no video slot. `js/funn
 ## Tracking links
 
 ```
-https://www.growthbaseai.com/growth?utm_source=email&utm_campaign=furniture-austin
-https://www.growthbaseai.com/growth?utm_source=linkedin
-https://www.growthbaseai.com/growth?ref={{id}}
+https://www.growthbaseai.com/grow?utm_source=email&utm_campaign=furniture-austin
+https://www.growthbaseai.com/grow?utm_source=linkedin
+https://www.growthbaseai.com/grow?ref={{id}}
 ```

@@ -17,6 +17,16 @@
       "source": "/apply",
       "destination": "/book",
       "permanent": false
+    },
+    {
+      "source": "/growth",
+      "destination": "/grow",
+      "permanent": false
+    },
+    {
+      "source": "/growth/thank-you",
+      "destination": "/grow/thank-you",
+      "permanent": false
     }
   ],
   "headers": [
@@ -51,7 +61,7 @@
       ]
     },
     {
-      "source": "/(book|thank-you|growth|growth/thank-you)",
+      "source": "/(book|thank-you|grow|grow/thank-you)",
       "headers": [
         {
           "key": "X-Robots-Tag",

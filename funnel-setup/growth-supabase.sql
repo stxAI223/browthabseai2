@@ -1,4 +1,4 @@
--- Growth Base AI: funnel data (/growth) -> Supabase.
+-- Growth Base AI: funnel data (/grow) -> Supabase.
 -- Paste this whole file into Supabase -> SQL Editor -> New query -> Run. Running it again is safe.
 --
 --   leads           one row per person who applied, updated as they move along
