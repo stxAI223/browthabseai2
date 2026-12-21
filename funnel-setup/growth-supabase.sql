@@ -16,9 +16,9 @@ create table if not exists public.leads (
   name                text,
   email               text,
   phone               text,
-  business            text,   -- popup: "What's your business?"
+  business            text,   -- earlier popup question "What's your business?" (kept for old rows)
   automate_first      text,   -- popup: "What kind of projects do you want more of?" (optional; column name kept from the kit)
-  website             text,   -- older popup questions (kept for old rows)
+  website             text,   -- popup step 2: "Company website" (required)
   offer               text,
   revenue             text,
   deal_size           text,

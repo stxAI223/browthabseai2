@@ -46,7 +46,7 @@ Not deployed (see `.vercelignore`): this README, `funnel-setup/` and `tools/`.
 
    The homepage's "terms in plain English" section also promises no shared leads, separate sending domains, approval of every email, and a weekly report. Change the copy in `index.html` and `book.html` if any of that isn't how you run it.
 4. **Founder photo.** `images/founder.jpg` is a small event photo. A sharper headshot (at least 1000 px wide) will look much better on the About card.
-5. **Video.** None on purpose: the site has no YouTube videos. The code in `js/site.js` and `js/funnel.js` still supports a `.vsl` slot if that ever changes.
+5. **Video.** No YouTube videos anywhere. Only `/grow` has a video: the self-hosted VSL in `videos/` (see `funnel-setup/GROWTH-FUNNEL.md`).
 
 ## Deploy
 

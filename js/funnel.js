@@ -245,8 +245,9 @@
   var hasVideo = false;
   function initVSL(el) {
     var id = ytId(el.getAttribute("data-youtube"));
+    var src = (el.getAttribute("data-src") || "").trim();
     var name = el.getAttribute("data-vsl") || "video";
-    if (!id) {
+    if (!id && !src) {
       // no video yet: hide the whole slot instead of showing a placeholder
       var wrap = el.closest(".vsl-wrap") || el;
       wrap.hidden = true;
@@ -257,6 +258,13 @@
     el.innerHTML = '<button class="vsl-poster" type="button" aria-label="Play video">' +
       '<span class="vsl-play">' + PLAY + "</span>" + (len ? '<span class="vsl-len">' + esc(len) + "</span>" : "") + "</button>";
     var poster = el.firstChild;
+    if (src) {
+      // self-hosted video file (data-src), with an optional cover image (data-poster)
+      var cover = el.getAttribute("data-poster") || "";
+      if (cover) poster.style.backgroundImage = "url(" + cover + ")";
+      poster.addEventListener("click", function () { playFile(el, src, cover, name, poster); }, { once: true });
+      return;
+    }
     var hi = new Image();
     hi.onload = function () { poster.style.backgroundImage = "url(" + (hi.naturalWidth > 200 ? hi.src : "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg") + ")"; };
     hi.onerror = function () { poster.style.backgroundImage = "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)"; };
@@ -319,6 +327,57 @@
       });
     }, fallback);
   }
+  // watch tracking shared by self-hosted videos: play, 25/50/75/95%, pause, complete
+  function videoTracker(name) {
+    var key = "gbf_vsl_" + name;
+    var maxPct = parseInt(LS.getItem(key), 10) || 0, marks = {}, watched = 0, timer = null, started = false;
+    function progress(pct) {
+      if (pct > maxPct) { maxPct = pct; LS.setItem(key, String(pct)); }
+      [25, 50, 75, 95].forEach(function (m) {
+        if (pct >= m && !marks[m]) {
+          marks[m] = 1;
+          var lead = {}; lead[name === "landing" ? "vsl_watched_pct" : "thank_you_video_pct"] = maxPct;
+          track("video_progress", { video: name, pct: m, seconds_watched: watched }, lead);
+        }
+      });
+    }
+    return {
+      progress: progress,
+      playing: function () {
+        if (!started) { started = true; track("video_play", { video: name }); }
+        clearInterval(timer); timer = setInterval(function () { watched++; }, 1000);
+      },
+      paused: function () { clearInterval(timer); track("video_pause", { video: name, seconds_watched: watched, pct: maxPct }); },
+      ended: function () { clearInterval(timer); progress(100); track("video_complete", { video: name, seconds_watched: watched }); }
+    };
+  }
+
+  function playFile(el, src, cover, name, poster) {
+    track("video_click", { video: name });
+    var t = videoTracker(name);
+    var v = document.createElement("video");
+    v.controls = true;
+    v.playsInline = true;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("controlslist", "nodownload");
+    v.preload = "auto";
+    if (cover) v.poster = cover;
+    v.src = src;
+    el.insertBefore(v, poster);
+    // the cover stays on top (as a loading state) until the video actually plays
+    poster.classList.add("is-loading");
+    poster.disabled = true;
+    function dropPoster() { if (poster.parentNode) poster.parentNode.removeChild(poster); }
+    v.addEventListener("playing", function () { dropPoster(); t.playing(); });
+    v.addEventListener("pause", function () { if (!v.ended) t.paused(); });
+    v.addEventListener("ended", function () { t.ended(); });
+    v.addEventListener("timeupdate", function () { if (v.duration > 0) t.progress(Math.floor(v.currentTime / v.duration * 100)); });
+    v.addEventListener("error", function () { dropPoster(); track("video_error", { video: name }); });
+    var p = v.play();
+    // if the browser blocks playback with sound, show the player's own controls so one more tap starts it
+    if (p && p.catch) p.catch(function () { dropPoster(); });
+  }
+
   $$(".vsl[data-vsl]").forEach(initVSL);
   // copy that only makes sense with (or without) a video
   $$("[data-if-video]").forEach(function (n) { n.hidden = !hasVideo; });
@@ -452,7 +511,7 @@
     document.documentElement.style.overflow = "hidden";
     if (!historyPushed) { try { history.pushState({ gbfModal: 1 }, ""); historyPushed = true; } catch (e) {} }
     track("popup_open", { step: step });
-    if (step === 2) setTimeout(function () { var w = $("#q-business"); if (w && !w.value) w.focus(); }, 80);
+    if (step === 2) setTimeout(function () { var w = $("#q-website"); if (w && !w.value) w.focus(); }, 80);
   }
   function closeModal(fromHistory) {
     if (!modal.open && !modal.hasAttribute("open")) return;
@@ -477,14 +536,14 @@
     }
   });
 
-  // step 2: two quick questions (business required, what eats their week optional)
-  var bizInput = form2.elements.business, weekInput = form2.elements.automate_first;
+  // step 2: two quick questions (company website required, what they want to automate optional)
+  var bizInput = form2.elements.website, weekInput = form2.elements.automate_first;
   function collectAnswers() {
-    return { business: bizInput.value.trim(), automate_first: weekInput.value.trim() };
+    return { website: bizInput.value.trim(), automate_first: weekInput.value.trim() };
   }
   function restoreAnswers(a) {
     if (!a) return;
-    if (a.business) bizInput.value = a.business;
+    if (a.website || a.business) bizInput.value = a.website || a.business;
     if (a.automate_first) weekInput.value = a.automate_first;
   }
   // finished answers, or a half-finished draft from a popup they closed
@@ -492,18 +551,18 @@
 
   [bizInput, weekInput].forEach(function (inp) {
     inp.addEventListener("input", function () {
-      if (inp === bizInput && bizInput.value.trim().length >= 2) { setErr(bizInput, $("#q-business-err"), false); $("#q-err").classList.remove("on"); }
+      if (inp === bizInput && bizInput.value.trim().length >= 3) { setErr(bizInput, $("#q-website-err"), false); $("#q-err").classList.remove("on"); }
       writeJSON(LS, "gbf_q_draft", collectAnswers());
     });
     inp.addEventListener("change", function () { track("field_filled", { form: "questions", field: inp.name }); });
   });
   form2.addEventListener("submit", function (e) {
     e.preventDefault();
-    var bad = bizInput.value.trim().length < 2;
-    setErr(bizInput, $("#q-business-err"), bad);
+    var bad = bizInput.value.trim().length < 3;
+    setErr(bizInput, $("#q-website-err"), bad);
     $("#q-err").classList.toggle("on", bad);
     if (bad) {
-      track("form_error", { form: "questions", fields: "business" });
+      track("form_error", { form: "questions", fields: "website" });
       bizInput.focus();
       return;
     }
