@@ -31,7 +31,7 @@ Optional, paid Calendly plans only: so that bookings made through the "new tab" 
 
 ## Videos
 
-The `/grow` landing page has a self-hosted video (no YouTube): `videos/vsl-v2.mp4` (H.264 1080p, faststart) with cover `videos/vsl-v2-poster.jpg`, set on the `.vsl` div's `data-src` / `data-poster` / `data-length`. Plays, 25/50/75/95% progress, pauses and completes are tracked, and the furthest point watched is saved on the lead (`vsl_watched_pct`). To swap the video, upload a new file under a new name and change `data-src`. The thank-you page has no video.
+The `/grow` landing page has a self-hosted video (no YouTube): `videos/vsl-v3.mp4` (H.264 1080p, faststart) with cover `videos/vsl-v3-poster.jpg`, set on the `.vsl` div's `data-src` / `data-poster` / `data-length`. Plays, 25/50/75/95% progress, pauses and completes are tracked, and the furthest point watched is saved on the lead (`vsl_watched_pct`). To swap the video, upload a new file under a new name and change `data-src`. The thank-you page has no video.
 
 ## Tracking links
 
